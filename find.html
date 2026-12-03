@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Find restaurants – TrustBites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
   <!-- Leaflet = free map library. Map tiles come from OpenStreetMap. -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -13,14 +16,15 @@
   <!-- ===== Header (same on every page) ===== -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">Trust<span>Bites</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="logo" href="index.html">TrustBites</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="nav-links">
         <a href="find.html">Find restaurants</a>
+        <a href="trust.html">How it works</a>
         <a href="learn.html">Allergy guide</a>
         <a href="for-restaurants.html">For restaurants</a>
-        <a href="about.html">Our mission</a>
-        <a href="profile.html" class="profile-link">👤 My profile</a>
+        <a href="about.html">About</a>
+        <a href="profile.html" class="profile-link">My profile</a>
       </nav>
     </div>
   </header>
@@ -99,8 +103,11 @@
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
     <div class="container">
-      <span>© 2026 TrustBites · Cal Poly BUS 3310 student prototype</span>
-      <span>Restaurant listings are sample data for demo purposes.</span>
+      <span>&copy; 2026 TrustBites. Cal Poly BUS 3310 student prototype. Restaurant listings are sample data.</span>
+      <span class="footer-links">
+        <a href="#" data-show-disclosure>Allergy disclosure</a>
+        <a href="#" data-change-role>Switch diner / restaurant</a>
+      </span>
     </div>
   </footer>
 

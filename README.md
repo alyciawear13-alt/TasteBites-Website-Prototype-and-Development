@@ -18,20 +18,26 @@ No installs needed. It's plain HTML, CSS and JavaScript.
    (Or, if you use git: `git clone` the repo.)
 2. Open the folder and **double-click `index.html`**. It opens in your web browser.
 
-The map on the Find Restaurants page needs an internet connection. Everything else works offline.
+The map, the Lora font and the menu PDF reader need an internet connection. Everything else works offline.
+
+**Design rules (Dec 2026):** one font (Lora), the cream / sage / olive / charcoal palette in `css/styles.css` `:root`, and no emojis anywhere on the site.
+
+To see the welcome steps again, use the "Allergy disclosure" and "Switch diner / restaurant" links in the footer, or clear the site data in your browser.
 
 ## Pages
 
 | Page | File | From the whiteboard sketches |
 |------|------|------------------------------|
-| Home / opening screen | `index.html` | Search bar, disclaimer with checkbox, "Restaurant or Diner?" choice |
+| Welcome steps (every page, first visit) | `js/common.js` | Cross-contamination disclosure to accept, then "Diner or Restaurant?" choice. Remembered in the browser. |
+| Home / opening screen | `index.html` | Search bar and next steps for diners or restaurants |
+| How it works | `trust.html` | Why trust TrustBites, key numbers, how it works for diners and restaurants (shown after the welcome steps) |
 | Find restaurants | `find.html` | Map, filters: allergies, restaurant type, meal, price |
 | Restaurant profile | `restaurant.html?id=...` | Name, allergies they can accommodate, bio, menu with highlighting, reviews, "at your own risk" |
 | Diner profile | `profile.html` | Name, email, phone, allergies (used to filter restaurants) |
 | Allergy guide | `learn.html` | Safe food handling: cross-contact, how it affects customers, top 9 allergens |
 | For restaurants | `for-restaurants.html` | Why TrustBites, pricing/subscription, liability concerns |
-| List your restaurant | `list-restaurant.html` | Restaurant profile form: menu, food handling practices, allergens in facility, what they accommodate |
-| Our mission | `about.html` | Mission |
+| List your restaurant | `list-restaurant.html` | Restaurant profile form: menu PDF upload (read in the browser by `js/menu-pdf.js`), menu, food handling practices, allergens in facility, what they accommodate |
+| About | `about.html` | Mission |
 | Chloe's home page design | `chloe-home.html` | Alternative home page design by Chloe (kept for the team to compare) |
 
 ## Folder layout

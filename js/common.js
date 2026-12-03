@@ -10,7 +10,8 @@ var STORAGE_KEYS = {
   profile: "tastebites.profile",
   reviews: "tastebites.reviews",           // reviews written in this browser
   restaurants: "tastebites.restaurants",   // restaurants listed in this browser
-  disclaimer: "tastebites.disclaimerAccepted"
+  disclosure: "trustbites.disclosureAccepted", // cross-contamination disclosure accepted?
+  role: "trustbites.role"                       // "diner" or "restaurant"
 };
 
 // ---------- localStorage helpers ----------
@@ -119,7 +120,7 @@ function priceText(level) {
 }
 
 function stars(n) {
-  return "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+  return n + " / 5";
 }
 
 function averageRating(reviews) {
@@ -157,7 +158,7 @@ function formatDate(iso) {
 
 // ---------- Runs on every page ----------
 document.addEventListener("DOMContentLoaded", function () {
-  // Mobile menu button (the ☰ icon)
+  // Mobile menu button (the "Menu" button)
   var toggle = document.querySelector(".menu-toggle");
   var links = document.querySelector(".nav-links");
   if (toggle && links) {
@@ -177,19 +178,132 @@ document.addEventListener("DOMContentLoaded", function () {
   var profile = getProfile();
   var profileLink = document.querySelector(".profile-link");
   if (profileLink && profile.name) {
-    profileLink.textContent = "👤 " + profile.name.split(" ")[0];
+    profileLink.textContent = profile.name.split(" ")[0];
   }
 
-  // Disclaimer box with an "I understand" checkbox (home page)
-  var box = document.querySelector(".disclaimer[data-accept]");
-  if (box) {
-    var check = box.querySelector("input[type=checkbox]");
-    var accepted = loadJSON(STORAGE_KEYS.disclaimer, false);
-    check.checked = accepted;
-    box.classList.toggle("accepted", accepted);
-    check.addEventListener("change", function () {
-      saveJSON(STORAGE_KEYS.disclaimer, check.checked);
-      box.classList.toggle("accepted", check.checked);
-    });
+  // Show only the parts of a page meant for this visitor (diner or restaurant)
+  applyRole(loadJSON(STORAGE_KEYS.role, null));
+
+  // Footer links: read the disclosure again, or switch between diner and restaurant
+  document.querySelectorAll("[data-show-disclosure]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openGate("disclosure", { review: true }); });
+  });
+  document.querySelectorAll("[data-change-role]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openGate("role", { review: true }); });
+  });
+
+  // First visit: disclosure first, then diner or restaurant, then the full site.
+  // Both answers are remembered in this browser, so returning visitors skip this.
+  if (loadJSON(STORAGE_KEYS.disclosure, false) !== true) {
+    openGate("disclosure");
+  } else if (!loadJSON(STORAGE_KEYS.role, null)) {
+    openGate("role");
   }
 });
+
+/* =========================================================
+   Welcome steps (the "gate")
+   ---------------------------------------------------------
+   Step 1: the cross-contamination disclosure. The visitor has
+           to tick the box and press Continue.
+   Step 2: are you a diner or a restaurant?
+   After step 2 a first-time visitor is sent to trust.html
+   ("Why trust TrustBites / How it works").
+   ========================================================= */
+
+var DISCLOSURE_HTML =
+  '<p class="eyebrow">Before you continue</p>' +
+  '<h2 id="gate-title">Cross-contamination disclosure</h2>' +
+  "<p>TrustBites shares allergy information provided by restaurants and by diner reviews. It is a guide, not a guarantee.</p>" +
+  "<ul>" +
+    "<li>Restaurants that list an allergen as accommodated still prepare food in shared kitchens. Cross-contact through shared fryers, surfaces, tools and air can happen.</li>" +
+    "<li>A TrustBites Certified badge means the restaurant's training and procedures were checked. It does not mean any meal is allergen-free.</li>" +
+    "<li>Menus and ingredients change. Always tell your server about your allergy and confirm before you order.</li>" +
+    "<li>You choose where and what to eat at your own risk. TrustBites is not medical advice.</li>" +
+  "</ul>";
+
+function applyRole(role) {
+  document.documentElement.setAttribute("data-role", role || "none");
+  document.querySelectorAll("[data-role-only]").forEach(function (el) {
+    el.classList.toggle("hidden", !!role && el.getAttribute("data-role-only") !== role);
+  });
+  // Before a choice is made, show the diner version
+  if (!role) {
+    document.querySelectorAll('[data-role-only="restaurant"]').forEach(function (el) { el.classList.add("hidden"); });
+  }
+}
+
+function closeGate() {
+  var el = document.getElementById("gate");
+  if (el) el.remove();
+  document.body.classList.remove("gate-open");
+}
+
+// step: "disclosure" or "role". options.review = opened from a footer link.
+function openGate(step, options) {
+  options = options || {};
+  closeGate();
+  document.body.classList.add("gate-open");
+
+  var overlay = document.createElement("div");
+  overlay.id = "gate";
+  overlay.className = "gate";
+  overlay.setAttribute("role", "dialog");
+  overlay.setAttribute("aria-modal", "true");
+  overlay.setAttribute("aria-labelledby", "gate-title");
+
+  var panel = document.createElement("div");
+  panel.className = "gate-panel";
+  overlay.appendChild(panel);
+
+  if (step === "disclosure") {
+    var already = loadJSON(STORAGE_KEYS.disclosure, false) === true;
+    panel.innerHTML =
+      '<div class="gate-brand">TrustBites</div>' +
+      DISCLOSURE_HTML +
+      '<label class="gate-check"><input type="checkbox" id="gate-agree"' + (already ? " checked" : "") + "> " +
+        "I have read and understand this disclosure.</label>" +
+      '<div class="gate-actions"><button class="btn" id="gate-continue"' + (already ? "" : " disabled") + ">Continue</button></div>" +
+      '<p class="gate-step small muted">Step 1 of 2</p>';
+    var agree = panel.querySelector("#gate-agree");
+    var cont = panel.querySelector("#gate-continue");
+    agree.addEventListener("change", function () { cont.disabled = !agree.checked; });
+    cont.addEventListener("click", function () {
+      saveJSON(STORAGE_KEYS.disclosure, true);
+      if (options.review && loadJSON(STORAGE_KEYS.role, null)) closeGate();
+      else openGate("role");
+    });
+  } else {
+    panel.innerHTML =
+      '<div class="gate-brand">TrustBites</div>' +
+      '<h2 id="gate-title">How will you use TrustBites?</h2>' +
+      '<p class="muted">This sets up the site for you. You can switch any time from the bottom of every page.</p>' +
+      '<div class="gate-roles">' +
+        '<button class="role-option" data-role="diner">' +
+          "<strong>I'm a diner</strong>" +
+          "<span>Save my allergies and find restaurants and dishes that fit them.</span>" +
+        "</button>" +
+        '<button class="role-option" data-role="restaurant">' +
+          "<strong>I'm a restaurant</strong>" +
+          "<span>Create a profile, upload my menu and show diners how we handle allergies.</span>" +
+        "</button>" +
+      "</div>" +
+      (options.review ? "" : '<p class="gate-step small muted">Step 2 of 2</p>');
+    panel.querySelectorAll(".role-option").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var role = b.getAttribute("data-role");
+        saveJSON(STORAGE_KEYS.role, role);
+        applyRole(role);
+        closeGate();
+        // First time through: show the "Why trust TrustBites / How it works" page next
+        if (!options.review && !/trust\.html$/.test(location.pathname)) {
+          location.href = "trust.html";
+        }
+      });
+    });
+  }
+
+  document.body.appendChild(overlay);
+  var first = panel.querySelector("input, button");
+  if (first) first.focus();
+}

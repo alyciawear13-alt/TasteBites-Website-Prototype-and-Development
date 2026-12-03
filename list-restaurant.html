@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>List your restaurant – TrustBites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -11,14 +14,15 @@
   <!-- ===== Header (same on every page) ===== -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">Trust<span>Bites</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="logo" href="index.html">TrustBites</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="nav-links">
         <a href="find.html">Find restaurants</a>
+        <a href="trust.html">How it works</a>
         <a href="learn.html">Allergy guide</a>
         <a href="for-restaurants.html">For restaurants</a>
-        <a href="about.html">Our mission</a>
-        <a href="profile.html" class="profile-link">👤 My profile</a>
+        <a href="about.html">About</a>
+        <a href="profile.html" class="profile-link">My profile</a>
       </nav>
     </div>
   </header>
@@ -30,7 +34,7 @@
       <p class="small muted">Prototype note: profiles are saved only in this browser, so other people won't see yours yet.</p>
 
       <div id="done" class="card hidden">
-        <h2>🎉 Your profile is live!</h2>
+        <h2>Your profile is live!</h2>
         <p>It now shows up on Find Restaurants (in this browser) as "self-reported, not certified".</p>
         <a class="btn" id="done-link" href="#">View my profile</a>
         <a class="btn secondary" href="for-restaurants.html#pricing">Get certified</a>
@@ -104,8 +108,19 @@
         <!-- Menu -->
         <fieldset class="card">
           <legend>Menu</legend>
+
+          <!-- Upload a PDF and the dishes are filled in below (see js/menu-pdf.js) -->
+          <div class="upload-box" id="menu-drop">
+            <strong>Upload your menu as a PDF</strong>
+            <p class="small muted" style="margin: 4px 0 0">We read the dish names, prices and descriptions, and suggest the allergens in each dish. You check and fix everything before publishing.</p>
+            <input type="file" id="menu-pdf" accept="application/pdf,.pdf" aria-label="Menu PDF">
+            <p class="small muted" style="margin: 8px 0 0">No PDF handy? <a href="samples/sample-menu.pdf" download>Download a sample menu</a> to try it.</p>
+          </div>
+          <p class="parse-status small hidden" id="menu-status" role="status"></p>
+
+          <p class="small muted" style="margin: 20px 0 10px">Or add and edit dishes by hand:</p>
           <div id="f-menu"></div>
-          <button type="button" class="btn secondary" id="add-dish" style="margin-top: 12px">+ Add a dish</button>
+          <button type="button" class="btn secondary" id="add-dish" style="margin-top: 12px">Add a dish</button>
         </fieldset>
 
         <button class="btn" type="submit">Publish my profile</button>
@@ -116,13 +131,17 @@
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
     <div class="container">
-      <span>© 2026 TrustBites · Cal Poly BUS 3310 student prototype</span>
-      <span>Restaurant listings are sample data for demo purposes.</span>
+      <span>&copy; 2026 TrustBites. Cal Poly BUS 3310 student prototype. Restaurant listings are sample data.</span>
+      <span class="footer-links">
+        <a href="#" data-show-disclosure>Allergy disclosure</a>
+        <a href="#" data-change-role>Switch diner / restaurant</a>
+      </span>
     </div>
   </footer>
 
   <script src="js/data.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/menu-pdf.js"></script>
   <script src="js/list-restaurant.js"></script>
 </body>
 </html>

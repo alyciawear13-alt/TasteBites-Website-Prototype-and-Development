@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", function () {
     escapeHTML(r.phone), escapeHTML(r.hours)
   ].filter(Boolean).map(function (x) { return "<span>" + x + "</span>"; }).join("");
   document.getElementById("r-badge").innerHTML = r.certified
-    ? '<span class="badge certified">✔ TrustBites Certified</span>'
+    ? '<span class="badge certified">TrustBites Certified</span>'
     : '<span class="badge self">Self-reported (not certified)</span>';
   document.getElementById("r-bio").textContent = r.bio || "";
   document.getElementById("r-updated").textContent = r.lastUpdated
@@ -37,8 +37,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (match.level === "none") {
     matchBox.innerHTML = '<a href="profile.html">Save your allergies</a> to see which dishes here fit you.';
   } else {
-    var icon = match.level === "good" ? "✅" : match.level === "warn" ? "⚠️" : "⛔";
-    matchBox.innerHTML = '<span class="match ' + match.level + '">' + icon + " " + escapeHTML(match.text) + "</span>" +
+    matchBox.innerHTML = '<span class="match ' + match.level + '">' + escapeHTML(match.text) + "</span>" +
       '<span class="small muted"> · Your allergies: ' + myAllergies.map(allergenLabel).join(", ") + "</span>";
   }
 
@@ -46,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("r-allergens").innerHTML = ALLERGENS.map(function (a) {
     var s = statusFor(r, a.id);
     var mine = myAllergies.indexOf(a.id) !== -1 ? " <strong>(you)</strong>" : "";
-    return "<tr><td>" + a.icon + " " + a.label + mine + '</td><td><span class="chip ' + s + '">' + STATUS_TEXT[s] + "</span></td></tr>";
+    return "<tr><td>" + a.label + mine + '</td><td><span class="chip ' + s + '">' + STATUS_TEXT[s] + "</span></td></tr>";
   }).join("");
 
   // ---------- Practices + allergens in facility ----------
@@ -72,8 +71,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (check.fits) {
         cls += " fits";
         note = check.mustRemove.length
-          ? '<div class="match good small">✅ Fits you if you ask for it without: ' + check.mustRemove.map(allergenLabel).join(", ") + "</div>"
-          : '<div class="match good small">✅ Fits your allergies</div>';
+          ? '<div class="match good small">Fits you if you ask for it without: ' + check.mustRemove.map(allergenLabel).join(", ") + "</div>"
+          : '<div class="match good small">Fits your allergies</div>';
       } else {
         cls += " contains";
         note = '<div class="match bad small">Contains: ' + check.blocking.map(allergenLabel).join(", ") + "</div>";
@@ -97,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
   function drawReviews(reviews) {
     var avg = averageRating(reviews);
     var html = avg
-      ? '<p><span class="stars">' + stars(Math.round(avg)) + "</span> <strong>" + avg + "</strong> average from " + reviews.length + " review" + (reviews.length === 1 ? "" : "s") + "</p>"
+      ? '<p><strong>' + avg + " / 5</strong> average from " + reviews.length + " review" + (reviews.length === 1 ? "" : "s") + "</p>"
       : '<p class="muted">No reviews yet. Be the first!</p>';
     html += reviews.slice().reverse().map(function (rv) {
       return '<div class="review">' +

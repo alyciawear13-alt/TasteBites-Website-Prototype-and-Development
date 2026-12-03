@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   makeCheckboxes("allergy-filters",
-    ALLERGENS.map(function (a) { return { value: a.id, label: a.icon + " " + a.label }; }),
+    ALLERGENS.map(function (a) { return { value: a.id, label: a.label }; }),
     "allergy", profile.allergies || []);
   makeCheckboxes("cuisine-filters", CUISINES.map(function (c) { return { value: c, label: c }; }), "cuisine", []);
   makeCheckboxes("meal-filters", MEALS.map(function (m) { return { value: m, label: m }; }), "meal", []);
@@ -101,11 +101,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---------- 4. Draw the results ----------
   function resultCard(r) {
     var badge = r.certified
-      ? '<span class="badge certified">✔ TrustBites Certified</span>'
+      ? '<span class="badge certified">TrustBites Certified</span>'
       : '<span class="badge self">Self-reported (not certified)</span>';
-    var rating = r.avg ? '<span class="stars">' + stars(Math.round(r.avg)) + "</span> " + r.avg + " allergy rating (" + r.reviews.length + ")" : "No reviews yet";
+    var rating = r.avg ? "Allergy rating " + r.avg + " / 5 (" + r.reviews.length + (r.reviews.length === 1 ? " review)" : " reviews)") : "No reviews yet";
     var matchLine = r.match.level === "none" ? ""
-      : '<div class="match ' + r.match.level + '">' + (r.match.level === "good" ? "✅ " : r.match.level === "warn" ? "⚠️ " : "⛔ ") + escapeHTML(r.match.text) + "</div>";
+      : '<div class="match ' + r.match.level + '">' + escapeHTML(r.match.text) + "</div>";
     var link = "restaurant.html?id=" + encodeURIComponent(r.id);
 
     return '<article class="card result-card">' +
@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
         r.miles.toFixed(1) + " mi</span><span>" + escapeHTML((r.meals || []).join(" · ")) + "</span></div>" +
       matchLine +
       '<div class="small">' + rating + "</div>" +
-      '<div><a class="btn secondary" href="' + link + '">View allergy profile →</a></div>' +
+      '<div><a class="btn secondary" href="' + link + '">View allergy profile</a></div>' +
     "</article>";
   }
 
