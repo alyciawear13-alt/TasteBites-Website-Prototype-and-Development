@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My profile – TrustBites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -11,14 +14,15 @@
   <!-- ===== Header (same on every page) ===== -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">Trust<span>Bites</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="logo" href="index.html">TrustBites</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="nav-links">
         <a href="find.html">Find restaurants</a>
+        <a href="trust.html">How it works</a>
         <a href="learn.html">Allergy guide</a>
         <a href="for-restaurants.html">For restaurants</a>
-        <a href="about.html">Our mission</a>
-        <a href="profile.html" class="profile-link">👤 My profile</a>
+        <a href="about.html">About</a>
+        <a href="profile.html" class="profile-link">My profile</a>
       </nav>
     </div>
   </header>
@@ -50,7 +54,7 @@
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
           <button class="btn" type="submit">Save profile</button>
-          <a class="btn secondary" href="find.html">Find restaurants for me →</a>
+          <a class="btn secondary" href="find.html">Find restaurants for me</a>
           <span class="saved-msg hidden" id="p-saved">Saved!</span>
         </div>
       </form>
@@ -60,8 +64,11 @@
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
     <div class="container">
-      <span>© 2026 TrustBites · Cal Poly BUS 3310 student prototype</span>
-      <span>Restaurant listings are sample data for demo purposes.</span>
+      <span>&copy; 2026 TrustBites. Cal Poly BUS 3310 student prototype. Restaurant listings are sample data.</span>
+      <span class="footer-links">
+        <a href="#" data-show-disclosure>Allergy disclosure</a>
+        <a href="#" data-change-role>Switch diner / restaurant</a>
+      </span>
     </div>
   </footer>
 
@@ -74,7 +81,7 @@
 
       document.getElementById("p-allergies").innerHTML = ALLERGENS.map(function (a) {
         var checked = profile.allergies.indexOf(a.id) !== -1 ? "checked" : "";
-        return '<label><input type="checkbox" name="allergy" value="' + a.id + '" ' + checked + "> " + a.icon + " " + a.label + "</label>";
+        return '<label><input type="checkbox" name="allergy" value="' + a.id + '" ' + checked + "> " + a.label + "</label>";
       }).join("");
       document.getElementById("p-name").value = profile.name;
       document.getElementById("p-email").value = profile.email;

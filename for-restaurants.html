@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>For restaurants – TrustBites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -11,14 +14,15 @@
   <!-- ===== Header (same on every page) ===== -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">Trust<span>Bites</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="logo" href="index.html">TrustBites</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="nav-links">
         <a href="find.html">Find restaurants</a>
+        <a href="trust.html">How it works</a>
         <a href="learn.html">Allergy guide</a>
         <a href="for-restaurants.html">For restaurants</a>
-        <a href="about.html">Our mission</a>
-        <a href="profile.html" class="profile-link">👤 My profile</a>
+        <a href="about.html">About</a>
+        <a href="profile.html" class="profile-link">My profile</a>
       </nav>
     </div>
   </header>
@@ -27,9 +31,9 @@
     <div class="container">
 
       <!-- ===== Why TrustBites ===== -->
-      <section class="hero" style="text-align: left">
+      <section class="page-intro">
         <h1>Every table with an allergy is a group choosing where to eat.</h1>
-        <p style="margin-left: 0">TrustBites helps you win that table, keep your staff confident, and lower your risk. Show allergy diners the work you already put in.</p>
+        <p class="lede">TrustBites helps you win that table, keep your staff confident, and lower your risk. Show allergy diners the work you already put in.</p>
         <div style="display: flex; gap: 10px; flex-wrap: wrap">
           <a class="btn" href="list-restaurant.html">List my restaurant free</a>
           <a class="btn secondary" href="#pricing">See pricing</a>
@@ -40,27 +44,27 @@
         <h2>Why restaurants join</h2>
         <div class="grid-3">
           <div class="card">
-            <h3>📈 More customers</h3>
+            <h3>More customers</h3>
             <p class="muted">The person with the allergy usually picks where the whole group eats. 95% of allergy diners have skipped a restaurant because they couldn't find clear allergen info. That's lost sales you can win back.</p>
           </div>
           <div class="card">
-            <h3>📣 Advertise the work you already do</h3>
+            <h3>Advertise the work you already do</h3>
             <p class="muted">Many kitchens accommodate allergies well but never say so. Over half of diners look for allergen info before choosing. Your profile puts that work in front of them.</p>
           </div>
           <div class="card">
-            <h3>⚡ Streamlined service</h3>
+            <h3>Streamlined service</h3>
             <p class="muted">Diners arrive already knowing your menu and practices. Fewer back-and-forth trips to the kitchen, fewer remade dishes, faster tables.</p>
           </div>
           <div class="card">
-            <h3>🛡️ Lower risk</h3>
+            <h3>Lower risk</h3>
             <p class="muted">Documented training and clear procedures reduce mistakes, and show you took reasonable care if something goes wrong.</p>
           </div>
           <div class="card">
-            <h3>📋 Easier compliance</h3>
+            <h3>Easier compliance</h3>
             <p class="muted">California's SB 68 (in effect July 1, 2026) requires chains with 20+ locations to disclose major allergens. The FDA Food Code expects staff to know them. We help you keep up.</p>
           </div>
           <div class="card">
-            <h3>🔄 Always up to date</h3>
+            <h3>Always up to date</h3>
             <p class="muted">Update your menu and allergen info any time, so diners never see an out-of-date menu.</p>
           </div>
         </div>
@@ -75,7 +79,7 @@
             <h3>Free listing</h3>
             <div class="price">$0</div>
             <ul>
-              <li>Enter your own menu and allergen info</li>
+              <li>Upload your menu as a PDF, or enter it by hand</li>
               <li>Shown as "self-reported, not certified"</li>
               <li>Diner reviews and ratings</li>
             </ul>
@@ -134,8 +138,11 @@
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
     <div class="container">
-      <span>© 2026 TrustBites · Cal Poly BUS 3310 student prototype</span>
-      <span>Restaurant listings are sample data for demo purposes.</span>
+      <span>&copy; 2026 TrustBites. Cal Poly BUS 3310 student prototype. Restaurant listings are sample data.</span>
+      <span class="footer-links">
+        <a href="#" data-show-disclosure>Allergy disclosure</a>
+        <a href="#" data-change-role>Switch diner / restaurant</a>
+      </span>
     </div>
   </footer>
 

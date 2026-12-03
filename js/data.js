@@ -13,16 +13,16 @@
 // The FDA "top 9" major allergens, plus gluten (for celiac disease).
 // `id` is what the code uses; `label` is what people see.
 var ALLERGENS = [
-  { id: "milk",      label: "Milk / dairy",  icon: "🥛", foundIn: "Butter, cheese, cream sauces, baked goods, some breads and dressings." },
-  { id: "egg",       label: "Eggs",          icon: "🥚", foundIn: "Baked goods, mayonnaise, aioli, pasta, batters and breading, some sauces." },
-  { id: "fish",      label: "Fish",          icon: "🐟", foundIn: "Fish dishes, Caesar dressing, Worcestershire sauce, fish sauce in Asian cooking." },
-  { id: "shellfish", label: "Shellfish",     icon: "🦐", foundIn: "Shrimp, crab, lobster, some broths and seafood seasonings. Shared fryers are a common risk." },
-  { id: "treenut",   label: "Tree nuts",     icon: "🌰", foundIn: "Almonds, walnuts, cashews, pesto, desserts, granola, some sauces and oils." },
-  { id: "peanut",    label: "Peanuts",       icon: "🥜", foundIn: "Peanut sauces, Asian and African dishes, baked goods, candy, some chili and mole." },
-  { id: "wheat",     label: "Wheat",         icon: "🌾", foundIn: "Bread, pasta, tortillas, breading, soy sauce, gravies and thickened soups." },
-  { id: "soy",       label: "Soy",           icon: "🫘", foundIn: "Soy sauce, tofu, edamame, many processed foods and vegetable oils." },
-  { id: "sesame",    label: "Sesame",        icon: "⚪", foundIn: "Sesame seeds and oil, tahini, hummus, buns and bagels." },
-  { id: "gluten",    label: "Gluten (celiac)", icon: "🍞", foundIn: "Wheat, barley and rye: bread, pasta, beer, soy sauce, and anything fried in a shared fryer." }
+  { id: "milk",      label: "Milk / dairy", foundIn: "Butter, cheese, cream sauces, baked goods, some breads and dressings." },
+  { id: "egg",       label: "Eggs", foundIn: "Baked goods, mayonnaise, aioli, pasta, batters and breading, some sauces." },
+  { id: "fish",      label: "Fish", foundIn: "Fish dishes, Caesar dressing, Worcestershire sauce, fish sauce in Asian cooking." },
+  { id: "shellfish", label: "Shellfish", foundIn: "Shrimp, crab, lobster, some broths and seafood seasonings. Shared fryers are a common risk." },
+  { id: "treenut",   label: "Tree nuts", foundIn: "Almonds, walnuts, cashews, pesto, desserts, granola, some sauces and oils." },
+  { id: "peanut",    label: "Peanuts", foundIn: "Peanut sauces, Asian and African dishes, baked goods, candy, some chili and mole." },
+  { id: "wheat",     label: "Wheat", foundIn: "Bread, pasta, tortillas, breading, soy sauce, gravies and thickened soups." },
+  { id: "soy",       label: "Soy", foundIn: "Soy sauce, tofu, edamame, many processed foods and vegetable oils." },
+  { id: "sesame",    label: "Sesame", foundIn: "Sesame seeds and oil, tahini, hummus, buns and bagels." },
+  { id: "gluten",    label: "Gluten (celiac)", foundIn: "Wheat, barley and rye: bread, pasta, beer, soy sauce, and anything fried in a shared fryer." }
 ];
 
 // Choices for the filters on the Find Restaurants page.

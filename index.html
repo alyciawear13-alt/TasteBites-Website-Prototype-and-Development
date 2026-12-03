@@ -3,8 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TrustBites – Eat out with food allergies, confidently</title>
+  <title>TrustBites</title>
   <meta name="description" content="TrustBites connects diners who have food allergies with restaurants that can accommodate them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -12,14 +15,15 @@
   <!-- ===== Header (same on every page) ===== -->
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="index.html">Trust<span>Bites</span></a>
-      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <a class="logo" href="index.html">TrustBites</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
       <nav class="nav-links">
         <a href="find.html">Find restaurants</a>
+        <a href="trust.html">How it works</a>
         <a href="learn.html">Allergy guide</a>
         <a href="for-restaurants.html">For restaurants</a>
-        <a href="about.html">Our mission</a>
-        <a href="profile.html" class="profile-link">👤 My profile</a>
+        <a href="about.html">About</a>
+        <a href="profile.html" class="profile-link">My profile</a>
       </nav>
     </div>
   </header>
@@ -27,83 +31,46 @@
   <main>
     <div class="container">
 
-      <!-- ===== Opening screen: search + "who are you?" ===== -->
+      <!-- ===== Opening screen ===== -->
       <section class="hero">
-        <h1>Eat out with food allergies, <span style="color: var(--brand)">without the worry</span></h1>
-        <p>Find restaurants that can actually handle your allergy, see exactly what they can and can't do, and stop over-explaining at every table.</p>
+        <p class="eyebrow">San Luis Obispo pilot</p>
+        <h1>Eat out with food allergies, without the guesswork.</h1>
+        <p class="lede">See what each restaurant can and can't accommodate before you go, and stop re-explaining your allergy at every table.</p>
 
         <form class="search-big" action="find.html" method="get" role="search">
-          <input type="search" name="q" placeholder="Search a restaurant, dish, or cuisine…" aria-label="Search restaurants">
+          <input type="search" name="q" placeholder="Search a restaurant, dish, or cuisine" aria-label="Search restaurants">
           <button class="btn" type="submit">Search</button>
         </form>
 
-        <div class="role-choice">
-          <a class="card role-card" href="profile.html">
-            <div class="emoji">🍽️</div>
-            <h2>I'm a diner</h2>
-            <p class="muted">Save your allergies once, then see which restaurants and dishes fit you. Always free.</p>
-            <span class="btn">Set up my allergies</span>
-          </a>
-          <a class="card role-card" href="for-restaurants.html">
-            <div class="emoji">👩‍🍳</div>
-            <h2>I'm a restaurant</h2>
-            <p class="muted">Show allergy diners the work you already do, and win the whole table they bring with them.</p>
-            <span class="btn secondary">Why list on TrustBites</span>
-          </a>
+        <!-- The button row changes with the visitor's choice (diner or restaurant) -->
+        <div class="hero-actions" data-role-only="diner">
+          <a class="btn secondary" href="profile.html">Save my allergies</a>
+          <a class="text-link" href="trust.html">How it works</a>
+        </div>
+        <div class="hero-actions" data-role-only="restaurant">
+          <a class="btn secondary" href="list-restaurant.html">Create my restaurant profile</a>
+          <a class="text-link" href="for-restaurants.html">Why list on TrustBites</a>
         </div>
       </section>
 
-      <!-- ===== Disclaimer (diner must tick "I understand") ===== -->
-      <section>
-        <div class="disclaimer" data-accept>
-          <strong>⚠️ Please read: TrustBites is a guide, not a guarantee.</strong>
-          <p style="margin: 6px 0 0">
-            Restaurant allergy information is provided by the restaurants and by diner reviews.
-            No shared kitchen can promise zero cross-contact. A "TrustBites Certified" badge means the
-            restaurant's training and procedures were checked, not that every meal is allergen-free.
-            Always tell your server about your allergy, and dine at your own risk.
-          </p>
-          <label><input type="checkbox"> I understand</label>
-        </div>
-      </section>
+      <hr class="rule">
 
-      <!-- ===== Why it matters ===== -->
-      <section>
-        <h2>Why TrustBites?</h2>
-        <div class="grid-3">
-          <div class="card stat">
-            <strong>95%</strong>
-            of allergy-affected diners have dropped plans to visit a restaurant because they couldn't find clear allergen info.
-            <div class="small muted">Nutritics, 2026</div>
-          </div>
-          <div class="card stat">
-            <strong>22%</strong>
-            of restaurant menus mention allergens at all, and over half of those just say "tell your server."
-          </div>
-          <div class="card stat">
-            <strong>1 in 10</strong>
-            U.S. adults has a diagnosed food allergy, and they usually pick where the whole group eats.
-            <div class="small muted">FARE, 2024</div>
-          </div>
+      <!-- ===== Three short points ===== -->
+      <section class="columns-3">
+        <div>
+          <h2 class="h3">For diners</h2>
+          <p class="muted">Save your allergies once. Every restaurant and dish is checked against them.</p>
+          <a class="text-link" href="find.html">Find restaurants</a>
         </div>
-      </section>
-
-      <!-- ===== How it works ===== -->
-      <section>
-        <h2>How it works</h2>
-        <div class="grid-3">
-          <div class="card">
-            <h3>1. Tell us your allergies</h3>
-            <p class="muted">Pick from the top 9 allergens plus gluten. We remember them so you never have to re-explain.</p>
-          </div>
-          <div class="card">
-            <h3>2. Find restaurants that fit</h3>
-            <p class="muted">Filter by cuisine, meal and price. Each restaurant shows what it can, can't, or might accommodate.</p>
-          </div>
-          <div class="card">
-            <h3>3. Eat, then rate it</h3>
-            <p class="muted">Rate how well your allergy was handled. Restaurants can't delete reviews, so the ratings stay honest.</p>
-          </div>
+        <div>
+          <h2 class="h3">For restaurants</h2>
+          <p class="muted">Show the allergy care you already take. Upload your menu as a PDF and we fill it in for you.</p>
+          <a class="text-link" href="for-restaurants.html">For restaurants</a>
+        </div>
+        <div>
+          <h2 class="h3">Honest by design</h2>
+          <p class="muted">Diner reviews can't be removed, and certification is earned, never bought.</p>
+          <a class="text-link" href="trust.html">Why trust TrustBites</a>
         </div>
       </section>
 
@@ -113,8 +80,11 @@
   <!-- ===== Footer (same on every page) ===== -->
   <footer class="site-footer">
     <div class="container">
-      <span>© 2026 TrustBites · Cal Poly BUS 3310 student prototype</span>
-      <span>Restaurant listings are sample data for demo purposes.</span>
+      <span>&copy; 2026 TrustBites. Cal Poly BUS 3310 student prototype. Restaurant listings are sample data.</span>
+      <span class="footer-links">
+        <a href="#" data-show-disclosure>Allergy disclosure</a>
+        <a href="#" data-change-role>Switch diner / restaurant</a>
+      </span>
     </div>
   </footer>
 

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How it works – TrustBites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ===== Header (same on every page) ===== -->
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">TrustBites</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">Menu</button>
+      <nav class="nav-links">
+        <a href="find.html">Find restaurants</a>
+        <a href="trust.html">How it works</a>
+        <a href="learn.html">Allergy guide</a>
+        <a href="for-restaurants.html">For restaurants</a>
+        <a href="about.html">About</a>
+        <a href="profile.html" class="profile-link">My profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <section class="page-intro">
+        <p class="eyebrow">Why trust TrustBites</p>
+        <h1>Clear allergy information, from both sides of the table.</h1>
+        <p class="lede">Restaurants tell you exactly what they can and can't handle. Diners report how it actually went. Nothing is hidden, and nothing is promised that can't be kept.</p>
+      </section>
+
+      <!-- ===== Why trust us ===== -->
+      <section>
+        <h2>Why you can trust it</h2>
+        <div class="columns-3">
+          <div>
+            <h3>Specific, not vague</h3>
+            <p class="muted">Each restaurant marks every major allergen as "can accommodate", "ask staff", or "cannot accommodate", and lists which allergens are used in its kitchen.</p>
+          </div>
+          <div>
+            <h3>Reviews stay up</h3>
+            <p class="muted">Diners rate how well their allergy was handled. Restaurants can't edit or delete those reviews, paid plan or not.</p>
+          </div>
+          <div>
+            <h3>Certification is earned</h3>
+            <p class="muted">The Certified badge means staff training and kitchen procedures were checked. It is renewed every year and can be taken away after serious complaints.</p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule">
+
+      <!-- ===== Numbers ===== -->
+      <section>
+        <h2>Why it matters</h2>
+        <div class="columns-3 stats">
+          <div>
+            <strong>95%</strong>
+            <p class="muted">of allergy-affected diners have dropped plans to visit a restaurant because they couldn't find clear allergen info. <span class="small">(Nutritics, 2026)</span></p>
+          </div>
+          <div>
+            <strong>22%</strong>
+            <p class="muted">of restaurant menus mention allergens at all, and over half of those just say "tell your server."</p>
+          </div>
+          <div>
+            <strong>1 in 10</strong>
+            <p class="muted">U.S. adults has a diagnosed food allergy, and they usually pick where the whole group eats. <span class="small">(FARE, 2024)</span></p>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule">
+
+      <!-- ===== How it works ===== -->
+      <section id="how-it-works">
+        <h2>How it works</h2>
+        <div class="grid-2">
+          <div class="steps">
+            <h3>If you're a diner</h3>
+            <ol>
+              <li><strong>Save your allergies.</strong> Pick from the top 9 allergens plus gluten. We remember them in this browser.</li>
+              <li><strong>Find restaurants that fit.</strong> Places that can't accommodate you are hidden. Dishes that work for you are highlighted.</li>
+              <li><strong>Eat, then rate it.</strong> Tell other diners how well your allergy was handled.</li>
+            </ol>
+            <a class="btn" href="profile.html">Save my allergies</a>
+          </div>
+          <div class="steps">
+            <h3>If you're a restaurant</h3>
+            <ol>
+              <li><strong>Upload your menu.</strong> Drop in a PDF and TrustBites reads the dishes and prices and suggests the allergens in each one.</li>
+              <li><strong>Check and complete it.</strong> Confirm each dish, add your kitchen practices, and mark what you can accommodate.</li>
+              <li><strong>Get found.</strong> Allergy diners see your profile, and you can apply for certification.</li>
+            </ol>
+            <a class="btn" href="list-restaurant.html">Create my restaurant profile</a>
+          </div>
+        </div>
+      </section>
+
+      <hr class="rule">
+
+      <!-- ===== Limits ===== -->
+      <section class="narrow-left">
+        <h2>What we don't promise</h2>
+        <p>No shared kitchen can guarantee zero cross-contact, and TrustBites never says a meal is 100% safe. The information comes from restaurants and from diners. Always tell your server about your allergy.</p>
+        <p class="muted small">Read the full <a href="#" data-show-disclosure>allergy disclosure</a>.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Footer (same on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <span>&copy; 2026 TrustBites. Cal Poly BUS 3310 student prototype. Restaurant listings are sample data.</span>
+      <span class="footer-links">
+        <a href="#" data-show-disclosure>Allergy disclosure</a>
+        <a href="#" data-change-role>Switch diner / restaurant</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>
